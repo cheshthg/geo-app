@@ -1,37 +1,32 @@
-# Backend - Geo App
+# Geo App - Backend API 🌍
 
-Backend simples em Node.js + Express + Mongoose.
+API desenvolvida em Node.js para suportar a aplicação de vistoria geolocalizada.
+Conecta-se ao **MongoDB Atlas** para armazenar registros com foto (Base64) e coordenadas.
 
-## Requisitos
+## 🛠️ Tecnologias
+* Node.js & Express
+* MongoDB Atlas (Cloud)
+* Mongoose
 
-- Node.js 18+
-- MongoDB rodando localmente (ou string de conexão em nuvem)
+## ⚙️ Configuração
+1. Clone o repositório.
+2. Instale as dependências:
+   ```bash
+   npm install
+    ````
 
-## Passos
+3.  Configure a conexão com o MongoDB no arquivo `server.js` (variável `MONGO_URI`).
+4.  Inicie o servidor:
+    ```bash
+    node server.js
+    ```
+    *O servidor rodará na porta 3000.*
 
-```bash
-cd backend
-cp .env.example .env   # opcional: ajuste MONGO_URI e PORT se quiser
-npm install
-npm run dev            # ou npm start
-```
+## 🔗 Rotas
 
-A API ficará disponível em `http://localhost:3000` (ou na porta configurada).
+  * **GET /api/places**: Lista todas as vistorias.
+  * **POST /api/places**: Salva nova vistoria (JSON com title, description, latitude, longitude, photo).
 
-### Rotas
+-----
 
-- `GET /` - Healthcheck
-- `GET /api/places` - Lista todos os registros
-- `POST /api/places` - Cria um novo registro
-
-Corpo esperado no `POST /api/places`:
-
-```json
-{
-  "title": "Título",
-  "description": "Descrição",
-  "latitude": -8.05,
-  "longitude": -34.9,
-  "photo": "data:image/jpeg;base64,...."  // opcional
-}
-```
+Desenvolvido por **Thiago Vinícius** 🤘
